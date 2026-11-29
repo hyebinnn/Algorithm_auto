@@ -1,19 +1,17 @@
 def solution(people, limit):
     people.sort()
-    left = 0
-    right = len(people) - 1
-    boat = 0
+    left, right = 0, len(people)-1
+    answer = 0
     
-    while left < right:
+    while left <= right:
+        if left == right:
+            answer += 1
+            break
         if people[left] + people[right] > limit:
-            right -= 1      # 무거운 애 빼고 왼쪽으로 이동
-        else: 
             right -= 1
-            left += 1
-            
-        boat += 1
-        
-    return boat+1 if left == right else boat
-        
-        
-        
+            answer += 1
+        else:
+            left, right = left+1, right-1
+            answer += 1
+    
+    return answer
