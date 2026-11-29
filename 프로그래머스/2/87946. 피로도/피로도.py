@@ -1,19 +1,18 @@
+from itertools import permutations
+
 def solution(k, dungeons):
-    visited = [False] * len(dungeons)
+    candidates = permutations(dungeons, len(dungeons))
     answer = 0
     
-    def dfs(health, count):
-        nonlocal answer
-        answer = max(count, answer)
+    for candi in candidates:
+        result = 0
+        condition = k
+        for dun in candi:
+            need, consume = dun[0], dun[1]
+            if condition >= need:
+                condition -= consume
+                result += 1
         
-        for i in range(len(dungeons)):
-            need, consume = dungeons[i]
-            
-            # 탐험 가능
-            if not visited[i] and health >= need:
-                visited[i] = True
-                dfs(health-consume, count + 1)
-                visited[i] = False
-                    
-    dfs(k, 0)
+        answer = max(result, answer)
+        
     return answer
