@@ -1,19 +1,11 @@
 def solution(targets):
-    targets.sort(key = lambda x: (x[0], x[1]))
-    visited = [False] * len(targets)
+    targets.sort(key = lambda x: x[1])
     answer = 0
+    last = -1
     
-    for i in range(len(targets)):
-        start, end = targets[i]
-        if not visited[i]:
-            for j in range(i, len(targets)):
-                s, e = targets[j]
-                if s < end:
-                    visited[j] = True
-                    end = min(end, e)
-                else:
-                    break
-        
+    for s, e in targets:
+        if s >= last:
             answer += 1
+            last = e
     
     return answer
